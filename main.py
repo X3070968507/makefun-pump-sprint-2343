@@ -290,6 +290,8 @@ def entry_orders(state, budget, free, slots_open, level):
         r_buy, r_sell, r_buyers, r_buys = recent_flow(coin, state.slot)
         if r_buyers < min_recent_buyers or r_buys < 3:
             continue
+        if level == 0 and r_buy < 3 * SOL // 10:
+            continue                    # dust flow is not acceleration
         if r_buy < flow_multiple * max(r_sell, 1):
             continue                    # demand must be accelerating now
         # Score: recent net flow first, then buyer breadth, then depth.
